@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, Blocks, Shield, Star, Zap } from "lucide-react";
+import { motion } from "motion/react";
 import React, { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";

@@ -1,0 +1,10 @@
+# Configuration pnpm (pnpm 10+ lit ses réglages ici, pas dans package.json)
+
+# Force postcss >= 8.5.10 partout (next épingle 8.4.31, vulnérable — GHSA-qx2v-qp2m-jg93)
+overrides:
+  postcss: ">=8.5.10"
+
+# Dépendances autorisées à exécuter leurs scripts de build natifs
+allowBuilds:
+  sharp: true
+  unrs-resolver: true

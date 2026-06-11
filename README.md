@@ -12,9 +12,11 @@ Chaque projet Bleeze partage un socle technique commun. Plutôt que de recréer 
 
 ### Démarrage rapide
 
+> **pnpm uniquement** — ce projet utilise exclusivement [pnpm](https://pnpm.io). L'installation via `npm` ou `yarn` est bloquée (`only-allow`) pour éviter les lockfiles concurrents et les bugs de résolution.
+
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 Le serveur de développement se lance avec Turbopack sur `http://localhost:3000`.
@@ -23,11 +25,12 @@ Le serveur de développement se lance avec Turbopack sur `http://localhost:3000`
 
 | Commande | Description |
 |---|---|
-| `npm run dev` | Serveur de développement (Turbopack) |
-| `npm run build` | Build de production |
-| `npm run start` | Démarre le serveur en production |
-| `npm run lint` | Vérifie les règles ESLint |
-| `npm run lint:fix` | Corrige automatiquement les problèmes détectés |
+| `pnpm dev` | Serveur de développement (Turbopack) |
+| `pnpm build` | Build de production |
+| `pnpm start` | Démarre le serveur en production |
+| `pnpm typecheck` | Vérification TypeScript (`tsc --noEmit`) |
+| `pnpm lint` | Vérifie les règles ESLint |
+| `pnpm lint:fix` | Corrige automatiquement les problèmes détectés |
 
 ### Structure du projet
 
@@ -47,8 +50,8 @@ src/
 
 ### Linting (mode strict)
 
-- **Vérifier** : `npm run lint`
-- **Auto-corriger** : `npm run lint:fix`
+- **Vérifier** : `pnpm lint`
+- **Auto-corriger** : `pnpm lint:fix`
 - Règles clés : `simple-import-sort` (ordre des imports) et `@typescript-eslint/no-unused-vars` (aucun import/variable inutile)
 
 ### Conventions
