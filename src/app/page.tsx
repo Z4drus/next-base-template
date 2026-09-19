@@ -1,15 +1,8 @@
-import { HomeFeatures } from "@/components/HomeFeatures";
-import { HomeHero } from "@/components/HomeHero";
-import { HomeNotes } from "@/components/HomeNotes";
-import { ShadcnblocksDemo } from "@/components/ShadcnblocksDemo";
-
-export default function Home() {
+/** Page d'accueil : point de départ vierge, à composer avec les sections du site. */
+export default function HomePage() {
   return (
-    <div className="container mx-auto px-4 py-12">
-      <HomeHero />
-      <HomeFeatures />
-      <HomeNotes />
-      <ShadcnblocksDemo />
-    </div>
+    <main className="flex min-h-dvh items-center justify-center px-4">
+      <h1 className="text-2xl font-semibold tracking-tight">Nouveau projet</h1>
+    </main>
   );
 }

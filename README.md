@@ -1,61 +1,54 @@
-## Template Next.js Bleeze
+# Template Next.js Bleeze
 
-Template de démarrage officielle pour les projets web Bleeze. Elle fournit une base préconfigurée et standardisée afin que chaque nouveau site ou application démarre avec la même stack, les mêmes conventions et une bibliothèque de composants UI complète — prête à coder sans configuration supplémentaire.
+Base de départ vierge pour les projets web Bleeze : même stack, mêmes règles de qualité, aucun composant imposé. L'UI de chaque projet se construit sur mesure.
 
-### Pourquoi cette template ?
+## Stack
 
-Chaque projet Bleeze partage un socle technique commun. Plutôt que de recréer la configuration à chaque fois, cette template centralise :
-- Une **stack moderne** : Next.js 16 (App Router, Turbopack), React 19, TypeScript strict et Tailwind CSS 4
-- Une **bibliothèque UI complète** : 45+ composants Shadcn/Radix pré-installés (boutons, modales, formulaires, graphiques, etc.)
-- Des **règles de qualité** : ESLint strict avec tri automatique des imports et interdiction des variables inutilisées
-- Des **utilitaires courants** : animations (Motion), graphiques (Recharts), emails (Resend), thème clair/sombre (next-themes)
+- Next.js 16.3 (App Router, Turbopack), React 19.3
+- TypeScript 6 en mode strict (`noUncheckedIndexedAccess`)
+- Tailwind CSS 4, jetons de design centralisés dans `src/app/globals.css` (`@theme`)
+- ESLint 9 (`eslint-config-next` + tri des imports) et Prettier
+- En-têtes de sécurité par défaut (`next.config.ts`)
 
-### Démarrage rapide
-
-> **pnpm uniquement** — ce projet utilise exclusivement [pnpm](https://pnpm.io). L'installation via `npm` ou `yarn` est bloquée (`only-allow`) pour éviter les lockfiles concurrents et les bugs de résolution.
+## Nouveau projet
 
 ```bash
+gh repo create Z4drus/<nom-du-projet> --private --template Z4drus/next-base-template --clone
+cd <nom-du-projet>
 pnpm install
-pnpm dev
 ```
 
-Le serveur de développement se lance avec Turbopack sur `http://localhost:3000`.
+Puis :
 
-### Scripts
+- renommer `name` dans `package.json` ;
+- remplacer « Nouveau projet » dans `src/app/layout.tsx` (metadata) et `src/app/page.tsx` ;
+- mettre à jour ce README.
 
-| Commande | Description |
-|---|---|
-| `pnpm dev` | Serveur de développement (Turbopack) |
-| `pnpm build` | Build de production |
-| `pnpm start` | Démarre le serveur en production |
-| `pnpm typecheck` | Vérification TypeScript (`tsc --noEmit`) |
-| `pnpm lint` | Vérifie les règles ESLint |
-| `pnpm lint:fix` | Corrige automatiquement les problèmes détectés |
+## pnpm uniquement
 
-### Structure du projet
+`npm` et `yarn` sont bloqués (`only-allow`). La version de pnpm est fixée par `packageManager`. Aucune version de Node n'est imposée (pas de champ `engines.node`) : Vercel utilise celle des réglages du projet.
+
+## Scripts
+
+| Commande            | Description                              |
+| ------------------- | ---------------------------------------- |
+| `pnpm dev`          | Serveur de développement                 |
+| `pnpm build`        | Build de production                      |
+| `pnpm start`        | Serveur de production                    |
+| `pnpm typecheck`    | Vérification TypeScript (`tsc --noEmit`) |
+| `pnpm lint`         | ESLint                                   |
+| `pnpm lint:fix`     | ESLint avec corrections automatiques     |
+| `pnpm format`       | Formate le code avec Prettier            |
+| `pnpm format:check` | Vérifie le formatage                     |
+
+## Structure
 
 ```
 src/
-├── app/            # Routes, layouts et pages (App Router)
-├── components/
-│   └── ui/         # 45+ composants Shadcn pré-installés
-├── hooks/          # Hooks réutilisables (ex : use-mobile)
-└── lib/            # Utilitaires (cn(), helpers)
+└── app/    # routes, layouts et pages (App Router)
 ```
 
-### Shadcn / Shadcnblocks
+## Versions épinglées
 
-- Les composants Shadcn sont déjà ajoutés sous `src/components/ui` — il suffit de les importer.
-- Pour utiliser **Shadcnblocks** (blocs prêts à l'emploi plus avancés) avec une clé API premium, veuillez la demander au superviseur Bleeze.
-
-### Linting (mode strict)
-
-- **Vérifier** : `pnpm lint`
-- **Auto-corriger** : `pnpm lint:fix`
-- Règles clés : `simple-import-sort` (ordre des imports) et `@typescript-eslint/no-unused-vars` (aucun import/variable inutile)
-
-### Conventions
-
-- Respecter les conventions ESLint et privilégier les composants Shadcn pour la cohérence UI
-- Utiliser les Server Components par défaut ; marquer un composant Client uniquement si nécessaire
-- Organiser le code par domaine/feature dans `src/`
+- **ESLint 9** : ESLint 10 casse encore `eslint-plugin-react`, embarqué par `eslint-config-next`. Passer à la 10 quand Next aura migré.
+- **TypeScript 6** : TypeScript 7 n'est pas encore supporté par `typescript-eslint`.

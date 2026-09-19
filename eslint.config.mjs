@@ -1,13 +1,12 @@
-import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
 
-const eslintConfig = [
-  {
-    ignores: ["node_modules/**", ".next/**", "out/**", "build/**", "next-env.d.ts"],
-  },
-  ...nextCoreWebVitals,
+const eslintConfig = defineConfig([
+  ...nextVitals,
   ...nextTypescript,
+  globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts"]),
   {
     plugins: {
       "simple-import-sort": simpleImportSort,
@@ -15,9 +14,6 @@ const eslintConfig = [
     rules: {
       "simple-import-sort/imports": "error",
       "simple-import-sort/exports": "error",
-      "sort-imports": ["off"],
-      "padding-line-between-statements": "off",
-      "no-unused-vars": "off",
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true },
@@ -34,16 +30,6 @@ const eslintConfig = [
       "arrow-body-style": ["error", "as-needed"],
     },
   },
-  {
-    // Code vendored depuis la registry shadcn/ui — conservé identique à l'upstream.
-    // Les nouvelles règles react-hooks v6 (React Compiler) y signalent des patterns
-    // que shadcn n'a pas encore corrigés ; on ne les applique qu'au code applicatif.
-    files: ["src/components/ui/**", "src/hooks/use-mobile.ts"],
-    rules: {
-      "react-hooks/set-state-in-effect": "off",
-      "react-hooks/purity": "off",
-    },
-  },
-];
+]);
 
 export default eslintConfig;

@@ -1,16 +1,14 @@
 import Link from "next/link";
 
+/** Page 404 : affichée pour toute route inconnue ou tout appel à `notFound()`. */
 export default function NotFound() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center">
-      <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
-      <p className="text-xl text-muted-foreground mb-8">Page introuvable</p>
-      <Link
-        href="/"
-        className="px-6 py-3 bg-primary text-primary-foreground rounded-md hover:opacity-90 transition-all"
-      >
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 px-4 text-center">
+      <h1 className="text-5xl font-semibold tracking-tight">404</h1>
+      <p className="text-muted">Cette page n&apos;existe pas.</p>
+      <Link href="/" className="action-link">
         Retour à l&apos;accueil
       </Link>
-    </div>
+    </main>
   );
 }
