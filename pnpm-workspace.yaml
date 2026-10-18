@@ -4,3 +4,11 @@
 allowBuilds:
   sharp: true
   unrs-resolver: true
+
+# ESLint 10 est supporté par eslint-config-next depuis la 16.4, mais ces plugins
+# embarqués ne le déclarent pas encore dans leurs peerDependencies.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-import>eslint: "10"
+    eslint-plugin-jsx-a11y>eslint: "10"
+    eslint-plugin-react>eslint: "10"
